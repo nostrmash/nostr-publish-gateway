@@ -48,7 +48,7 @@ Profile caching is optional. Uncomment the `PROFILES` KV binding in `wrangler.to
 
 Install from the exact tag of a published [GitHub release](https://github.com/nostrmash/nostr-publish-gateway/releases) and run
 `pnpm install --frozen-lockfile` and `pnpm validate` before deploying.
- The script name in `wrangler.toml` is `nostrmash-nostr-publish-gateway`. Confirm that name is free in your Cloudflare account before the first deploy. Do not point this repository at an existing SmartFlowSocial Worker.
+The script name in `wrangler.toml` is `nostrmash-nostr-publish-gateway`. Confirm that name is free in your Cloudflare account before the first deploy. Do not point this repository at an existing SmartFlowSocial Worker.
 
 ```bash
 pnpm exec wrangler deploy
