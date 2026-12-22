@@ -44,13 +44,20 @@ Send the token as `Authorization: Bearer <token>` or as the `API-TOKEN` header. 
 
 Profile caching is optional. Uncomment the `PROFILES` KV binding in `wrangler.toml` when you want it. A miss is fetched before the response. A fresh entry is ten minutes old or less. An entry older than ten minutes and younger than two hours is returned while a refresh runs. Older entries are fetched again.
 
-## Deploy
+## Deploy a standalone installation
 
-CI does not deploy. The script name in `wrangler.toml` is `nostrmash-nostr-publish-gateway`. Confirm that name is free in your Cloudflare account before the first deploy. Do not point this repository at an existing SmartFlowSocial Worker.
+Install from the exact tag of a published [GitHub release](https://github.com/nostrmash/nostr-publish-gateway/releases) and run
+`pnpm install --frozen-lockfile` and `pnpm validate` before deploying.
+The script name in `wrangler.toml` is `nostrmash-nostr-publish-gateway`. Confirm that name is free in your Cloudflare account before the first deploy. Do not point this repository at an existing SmartFlowSocial Worker.
 
 ```bash
 pnpm exec wrangler deploy
 ```
+
+Record the source tag, commit and Worker version. Verify with a representative
+read-only request or isolated relay fixture for your installation. If recovery
+is needed, restore the previous qualified Worker version in Cloudflare and repeat
+the same check. Keep bindings and data in place.
 
 Use a token stored as a secret. Do not put it in `wrangler.toml`.
 
